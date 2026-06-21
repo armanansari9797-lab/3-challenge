@@ -26,6 +26,29 @@ app.use((req, res, next) => {
 // Middleware for parsing JSON requests with strict payload size limits to protect against DoS attacks
 app.use(express.json({ limit: "15kb" }));
 
+// Simple in-memory rate limiter cache to prevent Denial of Service and API abuse
+const rateLimitCache = new Map<string, { count: number; resetTime: number }>();
+const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
+const MAX_REQUESTS = 20; // 20 requests per minute
+
+function rateLimiter(req: express.Request, res: express.Response, next: express.NextFunction) {
+  const ip = req.ip || req.socket.remoteAddress || "anonymous";
+  const now = Date.now();
+  const clientData = rateLimitCache.get(ip);
+
+  if (!clientData || now > clientData.resetTime) {
+    rateLimitCache.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW });
+    next();
+  } else {
+    clientData.count++;
+    if (clientData.count > MAX_REQUESTS) {
+      res.status(429).json({ error: "Too many requests. Please try again in a minute." });
+    } else {
+      next();
+    }
+  }
+}
+
 // Security Sanitization utilities
 function sanitizeString(val: any, fallback: string): string {
   if (typeof val !== "string") return fallback;
@@ -76,7 +99,7 @@ app.get("/api/health", (req, res) => {
 });
 
 // Endpoint: Generate Personalized Carbon Reduction Plan
-app.post("/api/gemini/plan", async (req, res) => {
+app.post("/api/gemini/plan", rateLimiter, async (req, res) => {
   try {
     const rawAssessment = req.body.assessment;
     if (!rawAssessment) {
@@ -148,12 +171,12 @@ Based on this, generate a beautiful, comprehensive, and encouraging Markdown pla
     res.json({ plan: response.text });
   } catch (error: any) {
     console.error("Gemini Plan Error:", error);
-    res.status(500).json({ error: error.message || "Failed to generate reduction plan due to server error." });
+    res.status(500).json({ error: "Failed to generate reduction plan due to server error." });
   }
 });
 
 // Endpoint: Sustainability Coach Interactive Chat
-app.post("/api/gemini/chat", async (req, res) => {
+app.post("/api/gemini/chat", rateLimiter, async (req, res) => {
   try {
     const { messages, assessment: rawAssessment } = req.body;
     
@@ -204,7 +227,7 @@ app.post("/api/gemini/chat", async (req, res) => {
     res.json({ reply: response.text });
   } catch (error: any) {
     console.error("Gemini Chat Error:", error);
-    res.status(500).json({ error: error.message || "Failed to communicate with AI due to server error." });
+    res.status(500).json({ error: "Failed to communicate with AI due to server error." });
   }
 });
 

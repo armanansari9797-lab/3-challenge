@@ -339,3 +339,42 @@ export const DEFAULT_BADGES: EcoBadge[] = [
     unlocked: false
   }
 ];
+
+/**
+ * Pure function to evaluate badge unlocks based on user metrics and progress.
+ */
+export function evaluateBadges(
+  badges: EcoBadge[],
+  assessment: FootprintAssessment,
+  logs: LoggedAction[],
+  challenges: EcoChallenge[]
+): EcoBadge[] {
+  const timestamp = new Date().toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+  const totalOffset = logs.reduce((sum, item) => sum + item.co2Saved, 0);
+  const totalActionsLogged = logs.length;
+  const hasCompletedChallenge = challenges.some(c => c.isCompleted);
+
+  return badges.map((badge) => {
+    if (badge.unlocked) return badge;
+
+    let shouldUnlock = false;
+    if (badge.id === "first_steps" && assessment.hasCompleted) {
+      shouldUnlock = true;
+    } else if (badge.id === "logger_pro" && totalActionsLogged >= 5) {
+      shouldUnlock = true;
+    } else if (badge.id === "heavy_offsetter" && totalOffset >= 50.0) {
+      shouldUnlock = true;
+    } else if (badge.id === "challenge_conqueror" && hasCompletedChallenge) {
+      shouldUnlock = true;
+    }
+
+    if (shouldUnlock) {
+      return {
+        ...badge,
+        unlocked: true,
+        unlockedAt: timestamp
+      };
+    }
+    return badge;
+  });
+}

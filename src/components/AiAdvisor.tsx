@@ -155,9 +155,11 @@ export default function AiAdvisor({ assessment, savedCo2, onPlanGenerated }: AiA
     <div className="space-y-6 font-sans text-emerald-950">
       
       {/* Upper Selector tabs */}
-      <div className="flex border-b border-emerald-100 bg-emerald-50/20 p-1.5 rounded-2xl">
+      <div className="flex border-b border-emerald-100 bg-emerald-50/20 p-1.5 rounded-2xl" role="tablist" aria-label="Advisor modes">
         <button
           onClick={() => setActiveSegment("coach")}
+          role="tab"
+          aria-selected={activeSegment === "coach"}
           className={`flex-1 py-3 px-6 text-xs font-black uppercase tracking-wider rounded-xl transition-all cursor-pointer ${
             activeSegment === "coach" 
               ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/10 font-black" 
@@ -173,6 +175,8 @@ export default function AiAdvisor({ assessment, savedCo2, onPlanGenerated }: AiA
               handleGeneratePlan();
             }
           }}
+          role="tab"
+          aria-selected={activeSegment === "plan"}
           className={`flex-1 py-3 px-6 text-xs font-black uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
             activeSegment === "plan" 
               ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/10 font-black" 
@@ -198,7 +202,7 @@ export default function AiAdvisor({ assessment, savedCo2, onPlanGenerated }: AiA
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 Sustainability Advisor
               </span>
-              <span className="text-emerald-600/70 font-bold uppercase tracking-wider text-[10px]">Context: Calibrated</span>
+              <span className="text-emerald-800 font-bold uppercase tracking-wider text-[10px]">Context: Calibrated</span>
             </div>
 
             {/* Message Area */}
@@ -244,7 +248,7 @@ export default function AiAdvisor({ assessment, savedCo2, onPlanGenerated }: AiA
               {chatLoading && (
                 <div className="flex justify-start">
                   <div className="bg-white border border-emerald-100 rounded-[20px] rounded-bl-none p-4 max-w-[85%] space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-mono text-emerald-600 font-black">
+                    <div className="flex items-center gap-2 text-xs font-mono text-emerald-800 font-black">
                       <Loader className="animate-spin text-emerald-500" size={13} />
                       <span>{ecoLoadingTips[loadingTipIndex]}</span>
                     </div>
@@ -343,7 +347,7 @@ export default function AiAdvisor({ assessment, savedCo2, onPlanGenerated }: AiA
               </div>
               <div className="space-y-1">
                 <h3 className="text-lg font-black text-emerald-950">Formulating custom blueprint...</h3>
-                <p className="text-xs text-emerald-600/70 font-mono font-bold">{ecoLoadingTips[loadingTipIndex]}</p>
+                <p className="text-xs text-emerald-800 font-mono font-bold">{ecoLoadingTips[loadingTipIndex]}</p>
               </div>
             </div>
 
@@ -356,7 +360,7 @@ export default function AiAdvisor({ assessment, savedCo2, onPlanGenerated }: AiA
                   <BrainCircuit className="text-emerald-500" size={24} />
                   <div>
                     <h3 className="text-lg font-black text-emerald-950 leading-tight">Custom Carbon Clean Plan</h3>
-                    <span className="text-[10px] text-emerald-600/70 font-mono uppercase tracking-widest font-bold">Generative Intelligence Blueprint</span>
+                    <span className="text-[10px] text-emerald-800 font-mono uppercase tracking-widest font-bold">Generative Intelligence Blueprint</span>
                   </div>
                 </div>
                 <button

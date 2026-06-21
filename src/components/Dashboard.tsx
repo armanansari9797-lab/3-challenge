@@ -163,7 +163,7 @@ export default function Dashboard({
             <h4 className="text-3xl font-black font-mono leading-none">
               {totalSavedKg.toFixed(1)} <span className="text-base font-medium">kg</span>
             </h4>
-            <p className="text-[10px] text-emerald-100/80 mt-1">Validated emission shaving</p>
+            <p className="text-[10px] text-emerald-50 font-bold mt-1">Validated emission shaving</p>
           </div>
         </div>
 
@@ -175,7 +175,7 @@ export default function Dashboard({
             <h4 className="text-3xl font-black font-mono leading-none">
               {completedChallengesCount} <span className="text-base font-medium">/ {challenges.length}</span>
             </h4>
-            <p className="text-[10px] text-amber-900/70 mt-1">Community challenges met</p>
+            <p className="text-[10px] text-amber-950 font-bold mt-1">Community challenges met</p>
           </div>
         </div>
 
@@ -187,7 +187,7 @@ export default function Dashboard({
             <h4 className="text-3xl font-black font-mono leading-none">
               {unlockedBadgesCount} <span className="text-base font-medium">unlocked</span>
             </h4>
-            <p className="text-[10px] text-sky-100/80 mt-1">Platform milestones earned</p>
+            <p className="text-[10px] text-sky-50 font-bold mt-1">Platform milestones earned</p>
           </div>
         </div>
 
@@ -199,7 +199,7 @@ export default function Dashboard({
             <h4 className="text-3xl font-black font-mono leading-none">
               {logs.length > 0 ? Math.min(30, Math.ceil(logs.length / 1.5)) : 0} <span className="text-base font-medium">days</span>
             </h4>
-            <p className="text-[10px] text-purple-100/80 mt-1">Consecutive activity logs</p>
+            <p className="text-[10px] text-purple-50 font-bold mt-1">Consecutive activity logs</p>
           </div>
         </div>
       </div>

@@ -114,7 +114,7 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-semibold text-stone-800 mb-2">
                   What is your primary commuting method?
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3" role="radiogroup" aria-label="Primary commuting method">
                   {[
                     { key: "gas", label: "Gas Vehicle", desc: "Standard Petrol/SUV" },
                     { key: "diesel", label: "Diesel", desc: "Diesel Engine" },
@@ -124,6 +124,9 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                   ].map((opt) => (
                     <button
                       key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={tempState.vehicleType === opt.key}
                       onClick={() => updateField("vehicleType", opt.key as any)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         tempState.vehicleType === opt.key 
@@ -198,11 +201,13 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-bold text-emerald-900 mb-2">
                   Roughly how many commercial/private flights do you take annually?
                 </label>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4" role="radiogroup" aria-label="Annual flights count">
                   {[0, 1, 2, 4, 8, 12].map((num) => (
                     <button
                       key={num}
                       type="button"
+                      role="radio"
+                      aria-checked={tempState.flightsCount === num}
                       onClick={() => updateField("flightsCount", num)}
                       className={`h-11 w-11 sm:h-12 sm:w-12 rounded-xl border flex items-center justify-center font-mono font-bold transition-all cursor-pointer ${
                         tempState.flightsCount === num
@@ -254,7 +259,7 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-bold text-emerald-900 mb-2.5">
                   Which dietary categorization represents your daily eating habits best?
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-5 gap-3" role="radiogroup" aria-label="Dietary habits">
                   {[
                     { key: "meat-heavy", label: "Meat Focus", desc: "Eat poultry or beef daily" },
                     { key: "mixed-diet", label: "Mixed Diet", desc: "Moderate meat, dairy & base carb" },
@@ -264,6 +269,9 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                   ].map((opt) => (
                     <button
                       key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={tempState.dietType === opt.key}
                       onClick={() => updateField("dietType", opt.key as any)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         tempState.dietType === opt.key 
@@ -282,7 +290,7 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-bold text-emerald-900 mb-2">
                   What is your average domestic food waste rate?
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-3" role="radiogroup" aria-label="Domestic food waste rate">
                   {[
                     { key: "never", label: "Completely Zero", desc: "Always finish leftovers & compost" },
                     { key: "some", label: "Minimal / Rare", desc: "Under 10% food thrown away" },
@@ -291,6 +299,9 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                   ].map((opt) => (
                     <button
                       key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={tempState.foodWasteScore === opt.key}
                       onClick={() => updateField("foodWasteScore", opt.key as any)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         tempState.foodWasteScore === opt.key 
@@ -309,7 +320,7 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-bold text-emerald-900 mb-2">
                   How often do you make an effort to buy local / regionally grown ingredients?
                 </label>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label="Frequency of buying local organic food">
                   {[
                     { key: "rarely", label: "Rarely/Convenient", desc: "Supermarket imports" },
                     { key: "sometimes", label: "Sometimes", desc: "Farmer's market visits" },
@@ -317,6 +328,9 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                   ].map((opt) => (
                     <button
                       key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={tempState.buyLocalScore === opt.key}
                       onClick={() => updateField("buyLocalScore", opt.key as any)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         tempState.buyLocalScore === opt.key 
@@ -373,7 +387,7 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-bold text-emerald-900 mb-2">
                   What is your home electricity source?
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Home electricity source">
                   {[
                     { key: "grid-standard", label: "Standard Grid Power", desc: "Utility default (often coal/gas)" },
                     { key: "green-electricity", label: "Green Energy Contract", desc: "Offset/Renewable bundle subscription" },
@@ -381,6 +395,9 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                   ].map((opt) => (
                     <button
                       key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={tempState.energySource === opt.key}
                       onClick={() => updateField("energySource", opt.key as any)}
                       className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         tempState.energySource === opt.key 
@@ -399,7 +416,7 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-bold text-emerald-900 mb-2">
                   What fuel is used to heat your home?
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3" role="radiogroup" aria-label="Home heating fuel">
                   {[
                     { key: "heat-pump", label: "Geothermal / Heat Pump", desc: "Best electric coefficient" },
                     { key: "electric", label: "Electric Space Heater", desc: "High baseline grid usage" },
@@ -408,6 +425,9 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                   ].map((opt) => (
                     <button
                       key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={tempState.heatingFuel === opt.key}
                       onClick={() => updateField("heatingFuel", opt.key as any)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         tempState.heatingFuel === opt.key 
@@ -426,7 +446,7 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-bold text-emerald-900 mb-2">
                   How conservative are your heating and cooling thermostat defaults?
                 </label>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label="Thermostat management defaults">
                   {[
                     { key: "eco", label: "Thrifty & Eco", desc: "Wear sweaters (winter 18°C / summer 25°C)" },
                     { key: "moderate", label: "Moderate Standard", desc: "Average level (winter 20°C / summer 22°C)" },
@@ -434,6 +454,9 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                   ].map((opt) => (
                     <button
                       key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={tempState.thermostatSetting === opt.key}
                       onClick={() => updateField("thermostatSetting", opt.key as any)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         tempState.thermostatSetting === opt.key 
@@ -490,7 +513,7 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-bold text-emerald-900 mb-2">
                   What describes your general household purchasing rate?
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Household purchasing rate">
                   {[
                     { key: "frugal", label: "Minimalist / Frugal", desc: "Rarely buy toys, new electronics, or clothes" },
                     { key: "moderate", label: "Moderate & Casual", desc: "Replace/upgrade items when broken or requested" },
@@ -498,6 +521,9 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                   ].map((opt) => (
                     <button
                       key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={tempState.shoppingFrequency === opt.key}
                       onClick={() => updateField("shoppingFrequency", opt.key as any)}
                       className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         tempState.shoppingFrequency === opt.key 
@@ -516,7 +542,7 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                 <label className="block text-sm font-bold text-emerald-900 mb-2">
                   How structured are your household recycling habits?
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Household recycling habits">
                   {[
                     { key: "full-separation", label: "Highly Disciplined", desc: "Separate dry paper, plastics, glass, and compost organic pulp" },
                     { key: "basic-recycling", label: "Standard Recycling", desc: "Toss plastics & paper into recycling, but organic pulp as trash" },
@@ -524,6 +550,9 @@ export default function Estimator({ assessment, onSave }: EstimatorProps) {
                   ].map((opt) => (
                     <button
                       key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={tempState.recyclingGrade === opt.key}
                       onClick={() => updateField("recyclingGrade", opt.key as any)}
                       className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         tempState.recyclingGrade === opt.key 

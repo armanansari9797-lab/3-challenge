@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FootprintAssessment, LoggedAction, EcoChallenge, EcoBadge } from "./types";
 import { 
-  DEFAULT_ASSESSMENT, DEFAULT_CHALLENGES, DEFAULT_BADGES, calculateFootprint 
+  DEFAULT_ASSESSMENT, DEFAULT_CHALLENGES, DEFAULT_BADGES, calculateFootprint, evaluateBadges 
 } from "./data/staticData";
 import { motion, AnimatePresence } from "motion/react";
 import Estimator from "./components/Estimator";
@@ -42,34 +42,24 @@ export default function App() {
   // Save states to LocalStorage dynamically on change
   useEffect(() => {
     localStorage.setItem("carbon_footprint_assessment", JSON.stringify(assessment));
-    // Evaluate initial questionnaire completion badge
-    if (assessment.hasCompleted) {
-      triggerBadgeUnlock("first_steps");
-    }
   }, [assessment]);
 
   useEffect(() => {
     localStorage.setItem("carbon_footprint_logs", JSON.stringify(logs));
-    
-    // Evaluate total CO2 offsets saved & total actions logged criteria for badges
-    const totalOffset = logs.reduce((sum, item) => sum + item.co2Saved, 0);
-    if (logs.length >= 5) {
-      triggerBadgeUnlock("logger_pro");
-    }
-    if (totalOffset >= 50.0) {
-      triggerBadgeUnlock("heavy_offsetter");
-    }
   }, [logs]);
 
   useEffect(() => {
     localStorage.setItem("carbon_footprint_challenges", JSON.stringify(challenges));
-    
-    // Evaluate challenge conqueror badge
-    const anyCompleted = challenges.some(c => c.isCompleted);
-    if (anyCompleted) {
-      triggerBadgeUnlock("challenge_conqueror");
-    }
   }, [challenges]);
+
+  // Reactive badge evaluation logic
+  useEffect(() => {
+    setBadges(prevBadges => {
+      const nextBadges = evaluateBadges(prevBadges, assessment, logs, challenges);
+      const hasChanged = nextBadges.some((bg, idx) => bg.unlocked !== prevBadges[idx].unlocked);
+      return hasChanged ? nextBadges : prevBadges;
+    });
+  }, [assessment, logs, challenges]);
 
   useEffect(() => {
     localStorage.setItem("carbon_footprint_badges", JSON.stringify(badges));
@@ -201,9 +191,9 @@ export default function App() {
               <Leaf size={20} className="text-white" />
             </span>
             <div className="leading-none">
-              <h1 className="text-2xl font-black tracking-tight text-emerald-900 leading-none">
+              <span role="heading" aria-level="1" className="text-2xl font-black tracking-tight text-emerald-900 leading-none block">
                 Carbon Aware
-              </h1>
+              </span>
               <span className="text-[10px] text-emerald-500/80 font-mono tracking-wider font-bold uppercase">Awareness & Reduction</span>
             </div>
           </div>
@@ -234,7 +224,7 @@ export default function App() {
           )}
 
           {/* Right Indicator (Self Account) */}
-          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-emerald-805 font-bold">
+          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-emerald-800 font-bold">
             <span className="text-emerald-600">Status:</span>
             <span className="text-emerald-600 font-extrabold bg-emerald-100 border-2 border-emerald-200 px-3 py-1 rounded-full uppercase tracking-widest text-[10px]">
               ONLINE
